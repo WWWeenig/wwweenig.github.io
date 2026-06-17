@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J. Robert "Bob" Weenig - Personal Page</title>
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Body and Base Typography */
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #bdc3c7;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 1em;
+        }
+
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #5dade2;
+            text-decoration: underline;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #34495e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #4a627a;
+            color: #ffffff;
+        }
+
+        /* Main Content Sections */
+        main {
+            padding: 40px 0;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius:8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Skills Section Specifics */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .skills-grid ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skills-grid li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .skills-grid li::before {
+            content: '•';
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        /* Experience & Education Specifics */
+        .job-entry, .education-entry {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .job-entry:last-of-type, .education-entry:last-of-type {
+            border-bottom: none;
+        }
+
+        .company-date, .university-date {
+            font-style: italic;
+            color: #777;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .job-entry ul {
+            list-style: disc;
+            margin-left: 20px;
+        }
+
+        .job-entry li {
+            margin-bottom: 5px;
+        }
+
+        address {
+            font-style: normal;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        address p {
+            margin-bottom: 10px;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 5px 0;
+            }
+
+            nav a {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            h3 {
+                font-size: 1.2em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr; /* Stack skills sections on small screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 0;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+
+            .tagline {
+                font-size: 1em;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            main {
+                padding: 30px 0;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            .job-entry ul {
+                margin-left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+                        <img src="images/bob-profile.jpg" alt="J. Robert 'Bob' Weenig" class="profile-pic">
+            <h1>J. Robert "Bob" Weenig</h1>
+            <p class="tagline">Experienced Professional in IT Support, Operations, and Client Services</p>
+            <div class="contact-info">
+                <p>1120 Kadynce Lane, Anna, Texas 75409</p>
+                <p>Email: <a href="mailto:bob@weenig.com">bob@weenig.com</a></p>
+                <p>Cell: <a href="tel:+15129038751">512.903.8751</a></p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="summary" class="card">
+            <h2>Professional Summary</h2>
+            <p>A highly experienced and versatile professional with a strong background in IT support, operations management, and client services. Possessing over two decades of experience, including significant roles in global technical support, information services engineering, and inventory management. Adept at optimizing hardware and software, network administration, data collection, and providing exceptional customer service. Proven ability to streamline processes, document solutions, and train personnel, ensuring efficient and secure operations. Currently leveraging diverse skills in part-time real estate sales and genealogical research support, demonstrating continuous learning and adaptability.</p>
+        </section>
+
+        <section id="skills" class="card">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div>
+                    <h3>Technical Proficiencies</h3>
+                    <ul>
+                        <li>Hardware & Software Troubleshooting</li>
+                        <li>System Optimization & Maintenance</li>
+                        <li>Network Administration (WIFI, VPN, RDP, Active Directory)</li>
+                        <li>VMWare & VOIP Systems</li>
+                        <li>Audio/Visual Equipment Installation & Maintenance</li>
+                        <li>MS SharePoint & OneNote Documentation</li>
+                        <li>IT Procurement & Asset Management</li>
+                        <li>Help Desk Support & Training</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Operational & Management</h3>
+                    <ul>
+                        <li>Inventory Management & Reconciliation</li>
+                        <li>Data Collection & Reporting</li>
+                        <li>Project & Process Coordination</li>
+                        <li>Security & Facilities Oversight</li>
+                        <li>Process Improvement & Streamlining</li>
+                        <li>Employee Onboarding & Training</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Client & Interpersonal Skills</h3>                    <ul>
+                        <li>Customer Service & Client Relations</li>
+                        <li>Consultation & Information Gathering</li>
+                        <li>Genealogical Research Support</li>
+                        <li>Team Collaboration & Supervision</li>
+                        <li>Effective Communication</li>
+                        <li>Problem-Solving & Proactive Prevention</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="card">
+            <h2>Experience</h2>
+            <div class="job-entry">
+                <h3>Home Builders' Model Home Host</h3>
+                <p class="company-date">OPEN HOUSE NETWORK – Grapevine, TX | May 2025 – Present (Part-time)</p>
+                <ul>
+                    <li>Conducted tours of model homes and inventory/spec homes for a wide variety of home builders.</li>
+                    <li>Obtained prospective customer information from visitors and provided same to management and client.</li>                    <li>Responsible for security and cleanliness of model homes.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>Inventory Management</h3>
+                <p class="company-date">AMAZON INC DFW5 WAREHOUSE – Carrollton, TX | October 2025 – December 2025</p>
+                <ul>
+                    <li>Assisted with reconciliation and re-stocking of inventory in manufacturing and distribution warehouse.</li>
+                    <li>Customized items production and large-scale custom T-shirt printing.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>Elementary School Staff (Crossing Guard)</h3><p class="company-date">LEANDER, TX INDEPENDENT SCHOOL DISTRICT – Leander, TX | October 2020 – May 2024</p>
+                <ul>
+                    <li>Helped students and adults safely cross a busy intersection before and after school.</li>
+                    <li>Assisted with supervision of outdoor elementary school activities and lunchroom sanitation.</li>
+                    <li>Provided security service as a part of the "Dads of Great Students – DOGS" organization.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>FS Consultant</h3>
+                <p class="company-date">FAMILYSEARCH CENTER – Round Rock and McKinney, TX |2021 – Present</p>
+                <ul>
+                    <li>Helped patrons find information about their ancestors and taught classes on genealogical research.</li>
+                    <li>Attended RootsTech several times and helped supervise and train other volunteers.</li>
+                    <li>Responsible for opening and locking the center on each assigned day.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>Census Enumerator</h3>
+                <p class="company-date">US DEPT OF COMMERCE – US CENSUS BUREAU – Leander, TX | 2020 – 2023</p>
+                <ul>
+                    <li>Obtained and recorded population information for the United States decennial census in Texas.</li>
+                    <li>Selected to work on special "Strike Teams" in North Dakota and Montana.</li>
+                    <li>Coordinated with other enumerators to gather population information from Native American Reservations.</li>
+                    <li>Conducted interviews for the National Health Interview Survey in 5 Texas counties.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>Information Services Support Engineer</h3>
+                <p class="company-date">WALTER P MOORE – Houston, TX | 2015 – 2018</p>
+                <ul>
+                    <li>Supported over 400 licensed Engineering applications, operating systems, and hardware platforms.</li>
+                    <li>Administered and supported cell phones, WIFI, VPN, RDP, Active Directory, VMWare, and VOIP systems.</li>
+                    <li>Managed IT procurement operations, administration, and support.</li>
+                    <li>Created Help Desk documentation using SharePoint and OneNote.</li>
+                    <li>Onboarded new employees and trained other help desk personnel.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <h3>Global Technical Support Engineer</h3>
+                <p class="company-date">BAKER HUGHES, INC USA (BHI) – The Woodlands, TX | 1998 – 2015</p>
+                <ul>
+                    <li>Provided proactive problem prevention, streamlined, and optimized hardware and software for high-performance workstations, laptops, and servers.</li>
+                    <li>Documented processes in MS SharePoint for employee and Help Desk use, significantly reducing support calls.</li>
+                    <li>Applied hardware and software triage and repair expertise for global engineering customers.</li>
+                    <li>Delivered award-winning 24/7, 365-day support for global engineering customers.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education" class="card">
+            <h2>Education</h2>
+            <div class="education-entry">
+                <h3>Bachelor of Science, Social Studies/Geography</h3>
+                <p class="university-date">BRIGHAM YOUNG UNIVERSITY – Provo, Utah</p>
+            </div>
+        </section>
+
+        <section id="contact" class="card">
+            <h2>Contact Information</h2>
+            <p>I am always open to new opportunities and collaborations. Feel free to reach out!</p>
+            <address>
+                <p><strong>Address:</strong> 1120 Kadynce Lane, Anna, Texas 75409</p>
+                <p><strong>Email:</strong> <a href="mailto:bob@weenig.com">bob@weenig.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+15129038751">512.903.8751</a></p>
+            </address>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 J. Robert "Bob" Weenig. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
